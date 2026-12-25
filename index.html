@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendSense — Smart Expense Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>💸 SpendSense</h1>
+  <p>Track spending, auto-categorised by a rule engine. Works fully offline — your data never leaves this browser.</p>
+</header>
+
+<main>
+  <section class="card" aria-label="Add expense">
+    <h2>Add expense</h2>
+    <form id="expense-form">
+      <label>Amount (₹)
+        <input type="number" id="amount" min="0.01" step="0.01" required placeholder="499">
+      </label>
+      <label class="grow">Description
+        <input type="text" id="description" required maxlength="120"
+               placeholder="e.g. Swiggy dinner, Uber to office, electricity bill">
+      </label>
+      <label>Date
+        <input type="date" id="date" required>
+      </label>
+      <button type="submit">Add</button>
+    </form>
+    <p id="prediction" class="prediction" aria-live="polite"></p>
+    <div class="row">
+      <button id="load-sample" type="button" class="ghost">Load sample data</button>
+      <button id="clear-all" type="button" class="ghost danger">Clear all</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Monthly analytics">
+    <div class="row spread">
+      <h2>Monthly analytics</h2>
+      <label>Month <input type="month" id="month-filter"></label>
+    </div>
+    <div class="stats">
+      <div><span id="stat-total">₹0</span><small>Total spent</small></div>
+      <div><span id="stat-count">0</span><small>Expenses</small></div>
+      <div><span id="stat-top">—</span><small>Top category</small></div>
+      <div><span id="stat-avg">₹0</span><small>Avg / expense</small></div>
+    </div>
+
+    <div class="row spread">
+      <label>Monthly budget (₹)
+        <input type="number" id="budget" min="0" step="100" placeholder="20000">
+      </label>
+      <button id="save-budget" type="button" class="ghost">Save budget</button>
+    </div>
+    <div class="budget-bar" role="progressbar" aria-label="Budget used">
+      <div id="budget-fill"></div>
+    </div>
+    <p id="budget-alert" class="prediction" aria-live="polite"></p>
+
+    <div class="charts">
+      <figure>
+        <canvas id="bar-chart" width="520" height="280"></canvas>
+        <figcaption>Spending by category</figcaption>
+      </figure>
+      <figure>
+        <canvas id="donut-chart" width="300" height="280"></canvas>
+        <figcaption>Share of spending</figcaption>
+      </figure>
+    </div>
+    <ul id="legend" class="legend"></ul>
+  </section>
+
+  <section class="card" aria-label="Expenses">
+    <h2>Expenses</h2>
+    <ul id="expense-list" class="expense-list"></ul>
+    <p id="empty-state" class="prediction">No expenses for this month yet. Add one above or load the sample data.</p>
+  </section>
+</main>
+
+<footer>Built by <a href="https://github.com/pugalbalasundaram">Pugal Balasundaram</a> · Vanilla JS, zero dependencies</footer>
+
+<script src="js/categorizer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
